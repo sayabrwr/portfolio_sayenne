@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About</title>
+  <script src="include.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="/spiralshellshadow.png">
+</head>
+
+<body class="about-page">
+
+  <img src="ilovekleiwit.gif" alt="Decorative GIF" class="about-corner-gif">
+  <img src="boetseermewit.gif" alt="Decorative GIF" class="about-corner-gif second-gif">
+
+  <div w3-include-html="/navigation.html"></div>
+
+  <main class="about-layout">
+
+    <div class="about-portrait">
+      <img src="artme.jpeg" alt="Portrait">
+    </div>
+
+    <section class="about-text">
+      <h1>About</h1>
+
+      <p>
+        I am Sayenne, a Dutch Graphic Design student at Artez
+        in my 3rd year. I am interested in translating ideas around archaeology,
+        our relationship to the non-human, hidden & forgotten
+        stories and tactile design through various analog and
+        digital methods. I like to focus on vulnerability,
+        respect, connection and empathy, and try to convey
+        these values to my audience.
+      </p>
+
+      <div class="about-contact">
+        <p><strong>Email:</strong> sayabrouwer@gmail.com</p>
+
+<p><strong>Instagram:</strong> 
+  <a href="https://www.instagram.com/s4yenne/" target="_blank"> s4yenne</a>
+</p>
+      </div>
+    </section>
+
+
+
+  </main>
+
+  <script>
+    includeHTML();
+
+    document.addEventListener("click", function(event) {
+      const link = event.target.closest("a");
+
+      if (!link) return;
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      if (link.target === "_blank") return;
+      if (link.hasAttribute("download")) return;
+      if (!link.href) return;
+
+      const destination = new URL(link.href);
+
+      if (destination.origin !== window.location.origin) return;
+      if (destination.hash && destination.pathname === window.location.pathname) return;
+
+      event.preventDefault();
+      document.body.classList.add("page-leaving");
+
+      setTimeout(function() {
+        window.location.href = link.href;
+      }, 350);
+    });
+  </script>
+
+</body>
+</html>

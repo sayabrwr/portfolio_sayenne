@@ -1,0 +1,1262 @@
+
+/* ===== CORMORANT FONT FAMILY ===== */
+
+@font-face {
+  font-family: 'CormorantRegular';
+  src: url('./Cormorant-Regular.otf') format('opentype');
+}
+
+@font-face {
+  font-family: 'CormorantBold';
+  src: url('./Cormorant-Bold.otf') format('opentype');
+}
+
+@font-face {
+  font-family: 'CormorantRegularItalic';
+  src: url('./Cormorant-RegularItalic.otf') format('opentype');
+}
+
+@font-face {
+  font-family: 'CormorantMediumItalic';
+  src: url('./Cormorant-MediumItalic.otf') format('opentype');
+}
+
+@font-face {
+  font-family: 'CormorantLight';
+  src: url('./Cormorant-Light.otf') format('opentype');
+}
+
+@font-face {
+  font-family: 'CormorantBoldItalic';
+  src: url('./Cormorant-BoldItalic.otf') format('opentype');
+}
+
+/* Default font */
+
+* {
+  font-family: 'CormorantRegular', serif;
+}
+
+/* ===== HOMEPAGE ===== */
+
+.home-page {
+  --page-bg: #f7f6f2;
+  --page-text: #25251f;
+  --page-muted: #85847d;
+  background: var(--page-bg);
+  color: var(--page-text);
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  min-height: 100vh;
+}
+
+.home-page *,
+.home-page *::before,
+.home-page *::after {
+  box-sizing: border-box;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  overflow: visible;
+}
+
+.site-name {
+  display: inline-block;
+  width: max-content;
+  max-width: none;
+  white-space: nowrap;
+  font-size: 32px;
+  line-height: 0.92;
+  letter-spacing: -0.06em;
+  font-weight: 600;
+  text-decoration: none;
+  color: inherit;
+  margin-bottom: 68px;
+}
+
+.sidebar-section {
+  width: 100%;
+}
+
+.sidebar-label,
+.gallery-heading,
+.sidebar-footer {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--page-muted);
+}
+
+.sidebar-label {
+  margin: 0 0 18px;
+}
+
+.project-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.project-nav-link {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 5px;
+  align-items: baseline;
+  text-decoration: none;
+  color: inherit;
+  font-family: Arial, sans-serif;
+  font-size: 30px;
+  font-weight: normal;
+  white-space: nowrap;
+  width: max-content;
+}
+
+.project-nav-link span:first-child {
+  color: var(--page-muted);
+  font-size: 10px;
+}
+
+.project-nav-link:hover,
+.secondary-navigation a:hover {
+  opacity: 0.55;
+}
+
+.secondary-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 50px;
+  transform: translateY(-50px);
+}
+
+.secondary-navigation a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 32px;
+}
+
+
+/* ===== HOMEPAGE GALLERY ===== */
+
+
+.gallery-heading {
+  display: none;
+}
+
+.project-cluster {
+  width: 100%;
+  max-width: 1000px;
+  height: 100%;
+  max-height: 850px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  justify-items: center;
+  gap: 12px 20px;
+  isolation: isolate;
+}
+
+/* Project positions: three on top, two centered below */
+
+.cluster-project {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-height: 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: inherit;
+  text-decoration: none;
+  grid-column: span 2;
+  transform: none;
+  transition: transform 300ms ease;
+}
+
+.cluster-project:nth-child(4) {
+  grid-column: 2 / span 2;
+}
+
+.cluster-project:nth-child(5) {
+  grid-column: 4 / span 2;
+}
+
+.cluster-project img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: transparent;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  mix-blend-mode: multiply;
+  transition: transform 300ms ease;
+}
+
+/* Individual image sizes */
+
+
+
+/* Playful hover */
+
+
+.cluster-project:focus-visible {
+  outline: none;
+}
+
+.cluster-caption {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translateX(-50%);
+  margin-top: 5px;
+  font-size: 13px;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 250ms ease;
+  z-index: 20;
+}
+
+.cluster-project img {
+  position: relative;
+}
+
+.cluster-project:hover .cluster-caption,
+.cluster-project:focus-visible .cluster-caption {
+  opacity: 1;
+}
+
+/* Mobile layout */
+
+@media (max-width: 700px) {
+
+ 
+
+  .cluster-project {
+    grid-column: span 1;
+    min-height: 180px;
+  }
+
+  .cluster-project:nth-child(4) {
+    grid-column: auto;
+  }
+
+  .cluster-project:nth-child(5) {
+    grid-column: auto;
+  }
+
+  .cluster-project:nth-child(5) {
+    grid-column: 1 / span 2;
+    width: 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cluster-project,
+  .cluster-caption {
+    transition: none;
+  }
+}
+
+
+/* ===== CURSOR ===== */
+
+html,
+body,
+body * {
+  cursor: url("./stone.mouse.shadow.png") 16 16, auto !important;
+}
+
+a:hover,
+button:hover,
+img:hover,
+p:hover,
+h1:hover,
+h2:hover,
+h3:hover,
+span:hover,
+div:hover,
+input:hover,
+textarea:hover,
+label:hover {
+  cursor: url("./stone.mouse.shadow.color.png") 16 16, pointer !important;
+}
+
+/* ===== PROJECT 4 - CALENDAR GIF ===== */
+
+.calendar-project {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 20px;
+}
+
+.calendar-project img {
+  display: block;
+  width: 100%;
+  max-width: 650px;
+  height: auto;
+  object-fit: contain;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+/* ===== SCROLLING PHOTOBOOTH STRIP ===== */
+
+.scrolling-photo-strip {
+  position: fixed;
+  top: 0;
+  right: 5%;
+  width: 280px;
+  height: 100vh;
+  overflow: hidden;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.photo-strip-track {
+  display: flex;
+  flex-direction: column;
+  animation: photoStripScroll 25s linear infinite;
+  will-change: transform;
+  gap: 0;
+}
+
+.photo-strip {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  padding: 12px;
+  background: #09f0f4;
+  border: 1px solid #e8e8e8;
+  box-shadow: 2px 4px 12px rgba(0, 0, 0, 0.12);
+  box-sizing: border-box;
+  gap: 0;
+}
+
+.photo-strip img {
+  display: block;
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  margin: 0 0 12px;
+  box-sizing: border-box;
+  filter: sepia(20%) contrast(95%);
+}
+
+.photo-strip img:last-child {
+  margin-bottom: 0;
+}
+
+@keyframes photoStripScroll {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+/* ===== PROJECT GALLERY ===== */
+
+.project-gallery {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  width: 100%;
+}
+
+.project-gallery img {
+  display: block;
+  width: 100%;
+  max-width: 1100px;
+  height: auto;
+}
+
+/* ===== PROJECT PAGE NAVIGATION ===== */
+
+.navigation {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 30px;
+}
+
+.navigation .site-name {
+  display: block;
+  margin-right: auto;
+  flex-shrink: 0;
+}
+
+.site-name img {
+  display: block;
+  width: 550px;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Navigation typography */
+
+.navigation a {
+  font-family: 'CormorantMediumItalic' !important;
+  font-size: 15px !important;
+}
+
+/* ===== PROJECT PAGE CAROUSEL ===== */
+
+.project-carousel {
+  display: flex;
+  align-items: center;
+  flex: 0 0 57%;
+  width: 57%;
+  min-width: 0;
+  height: 70vh;
+  gap: 12px;
+}
+
+.carousel-window {
+  overflow: hidden;
+  flex: 1;
+  min-width: 0;
+}
+
+.carousel-track {
+  display: flex;
+  width: 100%;
+  transition: transform 1.2s ease-in-out;
+}
+
+.carousel-track img {
+  display: block;
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 100%;
+  height: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  box-sizing: border-box;
+}
+
+/* Carousel arrows */
+.carousel-arrow {
+  cursor: pointer;
+  flex-shrink: 0;
+  border: none;
+  background: rgba(255, 255, 255, 0.75);
+  font-size: 30px;
+  opacity: 0;
+  transition: opacity 300ms ease;
+  z-index: 5;
+}
+
+/* Show arrows when hovering over carousel */
+.project-carousel:hover .carousel-arrow,
+.project-carousel:focus-within .carousel-arrow {
+  opacity: 1;
+}
+
+
+/* ===== PROJECT PAGE CONTENT ===== */
+
+.project {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  min-height: 100vh;
+  margin: 0;
+  padding: 10px 15px;
+  gap: 25px;
+  box-sizing: border-box;
+}
+
+/* Project information */
+
+.project-info {
+  flex: 1;
+  min-width: 0;
+  padding: 0 40px;
+}
+
+.project-info p {
+  max-width: 600px;
+}
+
+.project-info h1 {
+  font-family: 'CormorantBold' !important;
+  font-size: 50px !important;
+  font-variant: normal !important;
+}
+
+.project-info p {
+  font-family: 'CormorantLight' !important;
+  font-size: 22px !important;
+  line-height: 1.4;
+}
+
+/* ===== DESKTOP PROJECT PAGE ===== */
+
+/* ===== DESKTOP PROJECT PAGE ===== */
+
+@media (min-width: 701px) {
+  body:has(.project) {
+    min-height: 100vh;
+    height: auto;
+    margin: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    display: block;
+  }
+
+  body:has(.project) .navigation {
+    min-height: 130px;
+    height: auto;
+    padding: 10px 25px;
+    align-items: center;
+    overflow: visible;
+  }
+
+  body:has(.project) .site-name {
+    display: block;
+    flex-shrink: 0;
+    overflow: visible;
+  }
+
+  body:has(.project) .site-name img {
+    width: 150px;
+    height: auto;
+    max-height: none;
+    display: block;
+  }
+
+  body:has(.project) .header {
+    min-height: 0;
+    height: auto;
+    display: block;
+    padding-top: 5px;
+  }
+
+  body:has(.project) .project {
+    height: auto;
+    min-height: calc(100vh - 130px);
+    transform: none;
+  }
+
+  body:has(.project) .carousel-track img {
+    height: min(65vh, 650px);
+    object-fit: contain;
+  }
+}
+
+/* ===== MOBILE PROJECT PAGE ===== */
+
+@media (max-width: 700px) {
+  .project {
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 15px;
+  }
+
+  .project-carousel {
+    flex: auto;
+    width: 100%;
+  }
+
+  .project-info {
+    width: 100%;
+    padding: 0 15px;
+  }
+
+  .carousel-track img {
+    height: 55vh;
+  }
+
+  .site-name img {
+    width: min(450px, 80vw);
+    height: auto;
+  }
+}
+
+/* ===== OTHER TYPOGRAPHY ===== */
+
+/* Homepage: About, Contact */
+
+.secondary-navigation a {
+  font-family: 'CormorantMediumItalic' !important;
+  font-size: 30px !important;
+  text-decoration: none !important;
+}
+
+/* Homepage: Project names */
+
+.project-nav-link span {
+  font-family: 'CormorantRegular' !important;
+  font-size: 30px !important;
+  font-weight: normal !important;
+}
+
+.project-navigation .project-nav-link span:first-child {
+  font-family: 'CormorantRegular', serif !important;
+  font-size: 10px !important;
+  color: var(--page-muted);
+}
+
+body.home-page .sidebar > .site-name img {
+  display: block;
+  width: 450px;
+  height: auto;
+  transform: translate(-10px, -20px);
+}
+
+@media (min-width: 701px) {
+  .sidebar-section {
+    transform: translateY(-150px);
+  }
+}
+
+/* Gentle floating animation */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+
+
+@media (prefers-reduced-motion: reduce) {
+  .cluster-project img {
+    animation: none;
+  }
+}
+
+.about-page .navigation .site-name {
+  transform: translate(30px, 30px);
+}
+
+
+/* Allow project pages to grow and scroll */
+body:has(.project) {
+  min-height: 100vh;
+  height: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+.project {
+  height: auto;
+  min-height: 100vh;
+  align-items: center;
+}
+
+.project-carousel {
+  height: auto;
+}
+
+.carousel-window {
+  overflow: hidden;
+}
+
+.carousel-track img {
+  height: 75vh;
+  max-height: none;
+  object-fit: contain;
+}
+
+
+.project1-image {
+  position: relative;
+  top: 20px;
+  left: 500px;
+}
+
+.project2-image {
+  position: relative;
+  top: 500px;
+  left: -400px;
+}
+
+.project3-image {
+  position: relative;
+  top: 750px;
+  left: -200px;
+}
+
+.project4-image {
+  position: relative;
+  top: 700px;
+  left: -30px;
+}
+
+.project5-image {
+  position: relative;
+  top: 1350px;
+
+}
+
+.project6-image {
+  position: relative;
+  top: 1180px;
+  left: -200px;
+}
+
+/* Allow homepage gallery to extend below the screen */
+
+.project1-image {
+  width: 200% !important;
+  height: 200% !important;
+}
+
+.project2-image {
+  width: 130% !important;
+  height: 130% !important;
+}
+
+.project3-image {
+  width: 150% !important;
+  height: 150% !important;
+}
+
+.project4-image {
+  width: 200% !important;
+  height: 200% !important;
+}
+
+.project5-image {
+  width: 200% !important;
+  height: 200% !important;
+}
+
+.project6-image {
+  width: 500% !important;
+  height: 500% !important;
+}
+
+@media (min-width: 701px) {
+  body.home-page {
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .sidebar {
+    height: 100vh;
+    flex-shrink: 0;
+  }
+}
+.portfolio-layout {
+  display: grid;
+  grid-template-columns: 245px minmax(0, 1fr);
+  height: 100vh;
+  overflow: hidden;
+}
+
+.gallery-area {
+  min-width: 0;
+  min-height: 0;
+  height: 100vh;
+  padding: 24px 36px;
+  display: block;
+  overflow-y: auto;
+}
+
+/* ===== FIXED HOMEPAGE WITH INDEPENDENT GALLERY SCROLL ===== */
+
+@media (min-width: 701px) {
+
+ html:has(body.home-page) {
+  height: 100%;
+  overflow: hidden;
+}
+
+body.home-page {
+  height: 100vh;
+  overflow: hidden;
+  margin: 0;
+}
+
+  body.home-page {
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .portfolio-layout {
+    display: grid;
+    grid-template-columns: 650px minmax(0, 1fr);
+    height: 100vh;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .sidebar {
+    position: relative;
+    top: auto;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .gallery-area {
+    min-width: 0;
+    min-height: 0;
+    height: 100vh;
+    padding: 24px 36px;
+    display: block;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .project-cluster {
+    width: 100%;
+    max-width: 1000px;
+    height: 1600px;
+    max-height: none;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    justify-items: center;
+    gap: 12px 20px;
+    isolation: isolate;
+  }
+}
+
+body.home-page {
+  margin: 0;
+  overflow: hidden;
+}
+
+.sidebar {
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ===== SCROLLING CONTROL ===== */
+
+@media (min-width: 701px) {
+
+  /* Homepage */
+  html:has(body.home-page),
+  body.home-page {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body.home-page .portfolio-layout {
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  body.home-page .sidebar {
+    height: 100vh;
+    overflow: hidden;
+  }
+
+body.home-page .gallery-area {
+  height: calc(100vh - 24px);
+  margin-bottom: 24px;
+  overflow-y: auto;
+  overflow-x: hidden;
+
+}
+
+  /* Project pages */
+  html:has(body:not(.home-page)),
+  body:not(.home-page) {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body:not(.home-page) .project {
+    min-height: 0;
+  }
+}
+
+/* Prevent oversized logo flash on project pages */
+body:has(.project) .navigation .site-name img {
+  width: 150px !important;
+  height: auto !important;
+  max-width: 150px !important;
+  display: block;
+}
+
+/* Smaller initials on project pages only */
+body:has(.project) .navigation .site-name img {
+  width: 150px !important;
+  max-width: 150px !important;
+  height: auto !important;
+}
+
+
+
+body.home-page .sidebar {
+  background-image: url("bg.png");
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: 100% 100%;
+}
+
+body.home-page .gallery-area {
+  background: white;
+  background-image: none;
+}
+body.home-page > .portfolio-layout > .sidebar {
+  background-image: url("./bg.png");
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: cover;
+}
+
+body.home-page .gallery-area {
+  background: white;
+}
+
+body.home-page .sidebar {
+  background: url("./bg.png") center top / cover no-repeat !important;
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: relative;
+  isolation: isolate;
+}
+
+.sidebar-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 570px;
+  background-image: url("./bg.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 0;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to right, black 90%, transparent 100%);
+mask-image: linear-gradient(to right, black 90%, transparent 100%);
+}
+
+.sidebar > *:not(.sidebar-background) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Hide homepage gallery scrollbar, keep scrolling */
+
+@media (min-width: 701px) {
+  body.home-page .gallery-area {
+    height: calc(100vh - 30px) !important;
+    max-height: calc(100vh - 30px);
+    align-self: start;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+}
+
+/* Project 6 layout adjustment */
+body.home-page:has(#project6-track) .project {
+  align-items: flex-start;
+  padding-top: 20px;
+}
+
+body.home-page:has(#project6-track) .project-carousel,
+body.home-page:has(#project6-track) .project-info {
+  margin-top: 0;
+}
+
+/* ===== PAGE FADE TRANSITIONS ===== */
+
+body {
+  animation: pageFadeIn 0.5s ease both;
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+body.page-leaving {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    animation: none;
+  }
+
+  body.page-leaving {
+    transition: none;
+  }
+}
+
+/* Italic dates on all project pages */
+body:has(.project) .project-info p:first-of-type {
+  font-family: 'CormorantRegularItalic', serif !important;
+  font-style: italic !important;
+}
+
+/* ===== PAGE FADE TRANSITIONS ===== */
+
+body {
+  animation: pageFadeIn 0.5s ease both;
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+body.page-leaving {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    animation: none;
+  }
+
+  body.page-leaving {
+    transition: none;
+  }
+}
+
+/* Keep the hovered project thumbnail above the others */
+.cluster-project {
+  z-index: 1;
+}
+
+.cluster-project:nth-child(5) {
+  z-index: 10;
+}
+
+.cluster-project:nth-child(5):hover {
+  z-index: 1000;
+}
+
+/* Make only the actual thumbnails clickable */
+.cluster-project {
+  pointer-events: none;
+}
+
+.cluster-project img {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* ===== ABOUT PAGE ===== */
+
+body.about-page {
+  min-height: 100vh;
+  height: auto;
+  overflow-x: hidden;
+  overflow-y: auto !important;
+
+}
+
+.about-layout {
+  display: grid;
+  grid-template-columns: 28% 34% 1fr;
+  gap: 45px;
+  padding: 30px 5%;
+  min-height: 100vh;
+  align-items: start;
+}
+
+.about-portrait {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.about-portrait img {
+  width: 100%;
+  height: 650px;
+  object-fit: cover;
+  border: 4px solid rgb(0, 218, 218);
+  display: block;
+}
+
+.about-text {
+  grid-column: 2;
+  grid-row: 1;
+  max-width: 380px;
+}
+
+.about-text h1 {
+  font-size: 48px;
+  font-weight: normal;
+  margin: 0 0 15px;
+}
+
+.about-text p {
+  font-size: 21px;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.about-contact {
+  margin-top: 55px;
+}
+
+.about-decoration {
+  grid-column: 3;
+  grid-row: 1;
+  align-self: end;
+  justify-self: end;
+  width: 75%;
+  margin-top: 350px;
+}
+
+.about-decoration img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  display: block;
+}
+body.about-page {
+  height: auto !important;
+  min-height: 100vh;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+/* About page logo size */
+body.about-page .navigation .site-name img {
+  width: 150px !important;
+  max-width: 150px !important;
+  height: auto !important;
+}
+
+.about-corner-gif {
+  position: fixed;
+  bottom: 70px;
+  right: 100px;
+  width: 200px;
+  height: 200;
+  height: auto;
+  z-index: 1000;
+}
+
+.second-gif {
+  right: 300px;
+  bottom: 65px;
+  width: 200px;
+  height: 200px; ;
+}
+.about-contact {
+  margin-top: 300px;
+}
+
+body:not(.about-page) .navigation a:not(.site-name),
+body:not(.about-page) .navigation a:not(.site-name):visited,
+body:not(.about-page) .navigation a:not(.site-name):hover {
+  text-decoration: none !important;
+  text-decoration-line: none !important;
+  color: #25251f !important;
+  border: none !important;
+  box-shadow: none !important;
+  font-size: 40px !important;
+}
+
+body.about-page .navigation a[href="/about.html"] {
+  display: none !important;
+}
+
+body:not(.about-page) .navigation a[href="/about.html"] {
+  margin-right: 40px;
+}
+
+/* About text sliding out from the portrait */
+
+.about-text {
+  animation: slideOutFromImage 1.2s ease-out 1.5s both;
+}
+
+@keyframes slideOutFromImage {
+  from {
+    opacity: 0;
+    transform: translateX(-100px);
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Project 1 */
+body:has(#project1-track) .project {
+  padding: 30px 50px;
+}
+
+/* Project 2 */
+body:has(#project2-track) .project {
+  padding: 30px 50px;
+}
+
+/* Project 3 */
+body:has(#project3-track) .project {
+  padding: 30px 50px;
+}
+
+/* Project 4 */
+body:has(#project4-track) .project {
+  padding: 30px 50px;
+}
+
+/* Project 5 */
+body:has(#project5-track) .project {
+  padding: 30px 50px;
+}
+
+/* Project 6 */
+body:has(#project6-track) .project {
+  padding: 30px 50px;
+}
+
+@media (min-width: 701px) {
+  body.home-page .gallery-area {
+    scroll-behavior: auto;
+  }
+}
+
+@media (min-width: 701px) {
+  body.home-page .gallery-area {
+    overflow-y: auto;
+    overflow-x: hidden;
+    scroll-behavior: auto;
+  }
+}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio</title>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="include.js"></script>
+    <link rel="icon" type="image/png" href="/spiralshellshadow.png">
+  <script src="projects.js" defer></script>
+</head>
+
+<body>
+  
+
+  <div class="portfolio-layout">
+
+   <aside class="sidebar">
+    <div class="sidebar-background"></div>
+<a href="index.html" class="site-name">
+  <img src="myname.png" alt="Sayenne Brouwer">
+</a>
+
+  <div class="sidebar-section">
+        <nav id="project-navigation" class="project-navigation">
+        </nav>
+      </div>
+
+      <nav class="secondary-navigation">
+        <a href="about.html">About</a>
+      </nav>
+
+      <p class="sidebar-footer">Portfolio · 2026</p>
+
+    </aside>
+
+    <main class="gallery-area">
+
+  <div class="gallery-heading">
+
+</div>
+
+      <div id="project-cluster" class="project-cluster"
+           aria-label="Project gallery">
+      </div>
+
+     
+
+    </main>
+
+  </div>
+
+  <script>
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a");
+
+    if (!link) return;
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (link.target === "_blank") return;
+    if (link.hasAttribute("download")) return;
+    if (!link.href) return;
+
+    const destination = new URL(link.href);
+
+    if (destination.origin !== window.location.origin) return;
+    if (destination.hash && destination.pathname === window.location.pathname) return;
+
+    event.preventDefault();
+
+    document.body.classList.add("page-leaving");
+
+    setTimeout(function() {
+      window.location.href = link.href;
+    }, 350);
+  });
+</script>
+</body>
+</html>

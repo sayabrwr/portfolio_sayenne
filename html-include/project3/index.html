@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project 3</title>
+  <script src="../include.js"></script>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" type="image/png" href="../spiralshellshadow.png">
+</head>
+<body>
+
+  <div w3-include-html="../navigation.html"></div>
+
+  <div class="header">
+    <div w3-include-html="block.html"></div>
+  </div>
+
+  <script>
+    let currentImage = 0;
+    let carouselTimer;
+
+    function updateCarousel() {
+      const track = document.querySelector(".carousel-track");
+      if (!track) return;
+      track.style.transform = `translateX(-${currentImage * 100}%)`;
+    }
+
+    function nextImage() {
+      const track = document.querySelector(".carousel-track");
+      if (!track) return;
+
+      const totalImages = track.querySelectorAll("img").length;
+      if (totalImages < 2) return;
+
+      currentImage = (currentImage + 1) % totalImages;
+      updateCarousel();
+    }
+
+    function previousImage() {
+      const track = document.querySelector(".carousel-track");
+      if (!track) return;
+
+      const totalImages = track.querySelectorAll("img").length;
+      if (totalImages < 2) return;
+
+      currentImage = (currentImage - 1 + totalImages) % totalImages;
+      updateCarousel();
+    }
+
+    const header = document.querySelector(".header");
+    const carouselObserver = new MutationObserver(() => {
+      const track = document.querySelector(".carousel-track");
+
+      if (track) {
+        carouselObserver.disconnect();
+        currentImage = 0;
+        updateCarousel();
+        carouselTimer = setInterval(nextImage, 2000);
+      }
+    });
+
+    carouselObserver.observe(header, {
+      childList: true,
+      subtree: true
+    });
+
+    includeHTML();
+  </script>
+
+</body>
+</html>
